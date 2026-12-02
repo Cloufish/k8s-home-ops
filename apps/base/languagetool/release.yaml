@@ -47,7 +47,7 @@ spec:
           app:
             image:
               repository: docker.io/erikvl87/languagetool
-              tag: latest@sha256:ef8fa12cbd485166c9ceeb7139d76d56d07707a624da6bb1fc1fbb5411750527
+              tag: latest@sha256:4010609d184061db012accb65526349cddc7c15166c150b8b6bf69e465ffd731
             ports:
               - name: http
                 containerPort: &httpPort 8010
