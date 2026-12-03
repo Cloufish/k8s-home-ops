@@ -90,10 +90,45 @@ I'll try to create my own [Helm Charts](https://github.com/Cloufish/helm-charts)
         <td><a href="https://www.truenas.com/">TrueNAS Core</a></td>
         <td>For Storing Backups on-premise with NFSv4 Protocol</td>
     </tr>
-        <tr>
+    <tr>
         <td><img width="32" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/reloader.svg"></td>
         <td><a href="https://docs.stakater.com/reloader/">Reloader</a></td>
         <td>Reloader can watch changes in ConfigMap and Secret and do rolling upgrades on Pods</td>
+    </tr>
+    <tr>
+        <td><img width="32" src="https://raw.githubusercontent.com/emberstack/kubernetes-reflector/main/assets/helm_icon.png"></td>
+        <td><a href="https://github.com/emberstack/kubernetes-reflector">Reflector</a></td>
+        <td>Mirrors Secrets and ConfigMaps across namespaces, e.g. the wildcard TLS certificate</td>
+    </tr>
+    <tr>
+        <td><img width="32" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/goldilocks.svg"></td>
+        <td><a href="https://github.com/FairwindsOps/goldilocks">Goldilocks</a></td>
+        <td>Recommends CPU and memory requests for workloads, based on Vertical Pod Autoscaler data</td>
+    </tr>
+    <tr>
+        <td><img width="32" src="https://raw.githubusercontent.com/kubernetes-sigs/descheduler/master/assets/logo/descheduler-stacked-color.png"></td>
+        <td><a href="https://github.com/kubernetes-sigs/descheduler">Descheduler</a></td>
+        <td>Evicts Pods from unbalanced nodes so the scheduler can place them better</td>
+    </tr>
+    <tr>
+        <td><img width="32" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/headlamp.svg"></td>
+        <td><a href="https://headlamp.dev/">Headlamp</a></td>
+        <td>Web UI for browsing and managing the cluster</td>
+    </tr>
+    <tr>
+        <td><img width="32" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/loki.svg"></td>
+        <td><a href="https://grafana.com/oss/loki/">Loki</a></td>
+        <td>Log aggregation system, queried from Grafana</td>
+    </tr>
+    <tr>
+        <td><img width="32" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/alloy.svg"></td>
+        <td><a href="https://grafana.com/oss/alloy/">Grafana Alloy</a></td>
+        <td>Telemetry collector that ships Pod logs to Loki</td>
+    </tr>
+    <tr>
+        <td><img width="32" src="https://raw.githubusercontent.com/prymitive/karma/main/ui/public/favicon.ico"></td>
+        <td><a href="https://github.com/prymitive/karma">Karma</a></td>
+        <td>Dashboard for viewing and silencing AlertManager alerts</td>
     </tr>
 </table>
 
