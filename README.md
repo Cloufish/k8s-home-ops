@@ -21,7 +21,7 @@ I'll try to create my own [Helm Charts](https://github.com/Cloufish/helm-charts)
         <th>Description</th>
     </tr>
         <tr>
-        <td><img width="32" src="https://docs.nginx.com/images/favicon-48x48.ico"></td>
+        <td><img width="32" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/nginx.svg"></td>
         <td><a href="https://docs.nginx.com/nginx-ingress-controller/">NGINX Ingress Controller</a></td>
         <td> Ingress Controller implementation for NGINX that can load balance WebSocket, gRPC, TCP, and UDP applications.</td>
     </tr>
@@ -91,7 +91,7 @@ I'll try to create my own [Helm Charts](https://github.com/Cloufish/helm-charts)
         <td>For Storing Backups on-premise with NFSv4 Protocol</td>
     </tr>
         <tr>
-        <td><img width="32" src="https://docs.stakater.com/reloader/assets/images/favicon.svg"></td>
+        <td><img width="32" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/reloader.svg"></td>
         <td><a href="https://docs.stakater.com/reloader/">Reloader</a></td>
         <td>Reloader can watch changes in ConfigMap and Secret and do rolling upgrades on Pods</td>
     </tr>
