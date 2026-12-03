@@ -2,14 +2,14 @@
 
 ## My Home Operations repository
 
-_... managed by Flux, and GitHub Actions_ :robot:
+_... managed by Flux and GitHub Actions_ :robot:
 
 
 </div>
 <br>
-This repository is meant for me to configure and manage my cluster.
+This repository is for configuring and managing my cluster.
 And to learn more K8s concepts and GitOps, DevOps 
-I'll try to create my own (Helm Charts)[https://github.com/Cloufish/helm-charts]
+I'll try to create my own [Helm Charts](https://github.com/Cloufish/helm-charts)
 
 ### INFRASTRUCTURE 
 <table>
@@ -21,7 +21,7 @@ I'll try to create my own (Helm Charts)[https://github.com/Cloufish/helm-charts]
         <tr>
         <td><img width="32" src="https://docs.nginx.com/images/favicon-48x48.ico"></td>
         <td><a href="https://docs.nginx.com/nginx-ingress-controller/">NGINX Ingress Controller</a></td>
-        <td> Ingress Controller implementation for NGINX that can load balance Websocket, gRPC, TCP and UDP applications.</td>
+        <td> Ingress Controller implementation for NGINX that can load balance WebSocket, gRPC, TCP, and UDP applications.</td>
     </tr>
     <tr>
         <td><img width="32" src="https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/svg/cert-manager.svg"></td>
@@ -46,12 +46,12 @@ I'll try to create my own (Helm Charts)[https://github.com/Cloufish/helm-charts]
     <tr>
         <td><img width="32" src="https://oauth2-proxy.github.io/oauth2-proxy/img/logos/OAuth2_Proxy_icon.svg"></td>
         <td><a href="https://oauth2-proxy.github.io/oauth2-proxy">OAuth2-Proxy</a></td>
-        <td>Simple Middleware that provides authentication using Identity Providers like Google, GitHub</td>
+        <td>Simple Middleware that provides authentication using Identity Providers like Google and GitHub</td>
     </tr>
     <tr>
         <td><img width="32" src="https://www.authelia.com/favicon.svg"></td>
         <td><a href="https://www.authelia.com/">Authelia (**Coming soon**)</a></td>
-        <td>Authelia is a 2FA & SSO authentication server which is dedicated to the security of applications and users.</td>
+        <td>Authelia is a 2FA & SSO authentication server dedicated to application and user security.</td>
     </tr>
     <tr>
         <td><img width="32" src="https://getsops.io/favicons/favicon.ico"></td>
@@ -61,12 +61,12 @@ I'll try to create my own (Helm Charts)[https://github.com/Cloufish/helm-charts]
     <tr>
         <td><img width="32" src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/flux-cd.svg"></td>
         <td><a href="https://fluxcd.io/">Flux CD</a></td>
-        <td>My GitOps solution of choice. For K8s Administrator it's better than ArgoCD.</td>
+        <td>My GitOps solution of choice. For K8s administrators, it's better than ArgoCD.</td>
     </tr>
     <tr>
         <td><img width="32" src="https://prometheus-operator.dev/favicon.svg"></td>
         <td><a href="https://prometheus-operator.dev/">Prometheus Operator</a></td>
-        <td>Manages deploying Prometheus, Grafana, AlertManager in my cluster</td>
+        <td>Manages deploying Prometheus, Grafana, and AlertManager in my cluster</td>
     </tr>
     <tr>
         <td><img width="32" src="https://www.svgrepo.com/download/374041/renovate.svg"></td>
@@ -96,12 +96,12 @@ I'll try to create my own (Helm Charts)[https://github.com/Cloufish/helm-charts]
 </table>
 
 ### STEPS TO DEPLOY NEW APPLICATION
-1. Define `${APP_app_name}` variable in `clusters/production/apps.yaml` in `postBuild.substitute`
+1. Define the `${APP_app_name}` variable in `clusters/production/apps.yaml` in `postBuild.substitute`
 2. Copy the existing application implementation in `apps/base/APP` and `apps/base/production` (OR `apps/base/staging`)
-3. Change name of variables inside `release.yaml` by highlighting APP keyword and using shortcut Ctrl + Shift + L 
+3. Change the name of variables inside `release.yaml` by highlighting the APP keyword and using the shortcut Ctrl + Shift + L 
 
 ### STEPS TO DEPLOY NEW INFRASTRUCTURE APPLICATION/CONTROLLER
-- When deploying infrastructure app there's no distinction between production and staging.  
+- When deploying infrastructure app, there's no distinction between production and staging.  
 
 1. You define your HelmRelease inside `infrastructure/controllers/release.yaml`  
 2.  You need to add a resource to your release.yaml inside `infrastructure/controllers/kustomization.yaml`  
@@ -109,12 +109,12 @@ I'll try to create my own (Helm Charts)[https://github.com/Cloufish/helm-charts]
 
 ### HOW TO DECRYPT, ENCRYPT SECRETS WITH SOPS AND AGE
 1. Proceed with the initial guide https://fluxcd.io/flux/guides/mozilla-sops/
-> Following instructions will be for WSL. If you are working on Linux then it's better to use VSCode Extension for SOPS. However VSCode installed on Windows didn't detect sops in WSL environment, and also on Windows 
-2. Put your generated keys with `age` inside default folder for sops keys, which is `$HOME/.config/sops/age/age.agekey`
-3. Configure config file for `.sops.yaml` (Already in the repository). Put there your **public** `age` key
+> The following instructions are for WSL. If you are working on Linux, then it's better to use the VSCode Extension for SOPS. However, VSCode installed on Windows didn't detect SOPS in the WSL environment, and also on Windows 
+2. Put your generated keys with `age` inside the default folder for SOPS keys, which is `$HOME/.config/sops/age/age.agekey`
+3. Configure the config file for `.sops.yaml` (Already in the repository). Put there your **public** `age` key
 4. In your `$HOME/.bashrc` set `export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/age.agekey"` 
 5. Use `sops decrypt secrets.yaml --output=secrets.yaml` or `sops encrypt secrets.yaml --output=secrets.yaml`
-6. However, **even better option** is to use VSCode Extension to automatically (This is tricky in Windows environment)
+6. However, **even better option** is to use a VSCode Extension to do this automatically (This is tricky in a Windows environment)
 
 ### TODO: 
 - [X] [descheduler](https://github.com/kubernetes-sigs/descheduler)
@@ -146,21 +146,21 @@ I'll try to create my own (Helm Charts)[https://github.com/Cloufish/helm-charts]
         - [ ] https://n8n.io/workflows/5541-track-ai-agent-token-usage-and-estimate-costs-in-google-sheets/
         - [ ] Automate formatting Flashcard for Anki based on the Gender with Regex https://www.reddit.com/r/Anki/comments/jyw4kb/color_formatting_of_gendermarked_articles_for_4/
         - [ ] Gather data
-            - [ ] Integrate Smart-Watch Data into Postresql 
-            - [ ] Integrate Anki Statistics into Postresql
-            - [ ] Integrate AntennaPod Statistics into Posresql
-            - [ ] Integrate Todoist data into Postresql
+            - [ ] Integrate Smart-Watch Data into PostgreSQL 
+            - [ ] Integrate Anki Statistics into PostgreSQL
+            - [ ] Integrate AntennaPod Statistics into PostgreSQL
+            - [ ] Integrate Todoist data into PostgreSQL
         - [ ] Job Searching https://n8n.io/workflows/8539-smart-linkedin-job-filtering-with-google-gemini-cv-matching-and-google-maps/
         - [ ] Automate Todoist
             - [ ] Auto-complete Anki task when I complete a certain deck
-            - [ ] Auto-complete Podcast Task after I listen to Podcast for a certain time
+            - [ ] Auto-complete Podcast Task after I listen to a podcast for a certain time
             - [ ] Auto-complete morning routine tasks after 8:00 p.m
     - [ ] HomeAutomation
     - [X] Tdarr
     - [ ] Integrate Coding LLM into VSCode
 
-## Planned Purchases (from most important to less)
-- **Once you do above ToDo List**
+## Planned Purchases (from most important to least)
+- **Once you do the above To-Do List**
 ### Home Automation
 Total Cost
 - 1xRaspberry Pi with Camera Module
@@ -175,4 +175,4 @@ Total Cost
 - Automate Passive Language Learning through automatic Podcasts when arriving to a room
 - Automate Transcription of Podcasts
 - Peace of mind
-- HomeAssistant
+- Home Assistant
