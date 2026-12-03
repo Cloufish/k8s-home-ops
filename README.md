@@ -123,7 +123,7 @@ I'll try to create my own [Helm Charts](https://github.com/Cloufish/helm-charts)
 - [ ] NetBox
     - [X] Set it up
     - [ ] Document Network configuration
-- [ ] MinIO    
+- [ ] Create human-written documentation on WikiJS
 - [ ] **Authelia**
 - [X] Lidify
 - [X] Backups of CloudNativePG Clusters
@@ -131,25 +131,10 @@ I'll try to create my own [Helm Charts](https://github.com/Cloufish/helm-charts)
     - [ ] VLANs
     - [ ] Port Forwarding
     - [ ] VPN
-- [ ] Documentation of HomeLab
+- [ ] Documentation of HomeLab on WikiJS
 - [ ] Blog on AWS
-- [ ] AI On Desktop:
-    - [ ] n8n AI Agents
-        - [ ] Backup workflows to Google Drive https://n8n.io/workflows/3295-ai-powered-language-teacher-with-telegram-google-sheet-and-gpt-4o/
-        - [ ] https://n8n.io/workflows/5541-track-ai-agent-token-usage-and-estimate-costs-in-google-sheets/
-        - [ ] Automate formatting Flashcard for Anki based on the Gender with Regex https://www.reddit.com/r/Anki/comments/jyw4kb/color_formatting_of_gendermarked_articles_for_4/
-        - [ ] Gather data
-            - [ ] Integrate Smart-Watch Data into PostgreSQL 
-            - [ ] Integrate Anki Statistics into PostgreSQL
-            - [ ] Integrate AntennaPod Statistics into PostgreSQL
-            - [ ] Integrate Todoist data into PostgreSQL
-        - [ ] Job Searching https://n8n.io/workflows/8539-smart-linkedin-job-filtering-with-google-gemini-cv-matching-and-google-maps/
-        - [ ] Automate Todoist
-            - [ ] Auto-complete Anki task when I complete a certain deck
-            - [ ] Auto-complete Podcast Task after I listen to a podcast for a certain time
-            - [ ] Auto-complete morning routine tasks after 8:00 p.m
-    - [X] Tdarr
-    - [ ] Integrate Coding LLM into VSCode
+    - [ ] Local/dev mirror of the Blog
+- [ ] Integrate Coding LLM into VSCode
 
 ## Planned Purchases (from most important to least)
 - **Once you do the above To-Do List**
