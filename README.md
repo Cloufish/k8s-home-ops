@@ -121,21 +121,11 @@ I'll try to create my own [Helm Charts](https://github.com/Cloufish/helm-charts)
 ### TODO: 
 - [X] [descheduler](https://github.com/kubernetes-sigs/descheduler)
 - [ ] NetBox
-- [ ] Tandoor
-- [ ] Implement Shell-Operator
-    - [ ] Have logs on remote NFS
+    - [X] Set it up
+    - [ ] Document Network configuration     
 - [ ] **Authelia**
 - [X] Lidify
-- [ ] Backups of CloudNativePG Clusters
-- [ ] Alerts, Logs
-    - [ ] Blackbox
-    - [ ] Loki
-    - [ ] Karma for Alerting Dashboard
-    - [X] Kubernetes Monitoring
-    - [ ] Docker Swarm integrated monitoring
-    - [ ] Pi-Hole Monitoring
-    - [ ] TrueNAS Monitoring
-    - [ ] UPS Monitoring
+- [X] Backups of CloudNativePG Clusters
 - [ ] Networking
     - [ ] VLANs
     - [ ] Port Forwarding
@@ -157,7 +147,6 @@ I'll try to create my own [Helm Charts](https://github.com/Cloufish/helm-charts)
             - [ ] Auto-complete Anki task when I complete a certain deck
             - [ ] Auto-complete Podcast Task after I listen to a podcast for a certain time
             - [ ] Auto-complete morning routine tasks after 8:00 p.m
-    - [ ] HomeAutomation
     - [X] Tdarr
     - [ ] Integrate Coding LLM into VSCode
 
