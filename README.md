@@ -158,6 +158,8 @@ I'll try to create my own [Helm Charts](https://github.com/Cloufish/helm-charts)
 - [ ] NetBox
     - [X] Set it up
     - [ ] Document Network configuration
+- [ ] Terraform k8s VMs Provisioning
+- [ ] Test Ansible playbooks again for k8s Provisioning
 - [ ] Create human-written documentation on WikiJS
 - [ ] **Authelia**
 - [X] Lidify
