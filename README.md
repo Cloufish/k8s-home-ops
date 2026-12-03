@@ -122,7 +122,8 @@ I'll try to create my own [Helm Charts](https://github.com/Cloufish/helm-charts)
 - [X] [descheduler](https://github.com/kubernetes-sigs/descheduler)
 - [ ] NetBox
     - [X] Set it up
-    - [ ] Document Network configuration     
+    - [ ] Document Network configuration
+- [ ] MinIO    
 - [ ] **Authelia**
 - [X] Lidify
 - [X] Backups of CloudNativePG Clusters
