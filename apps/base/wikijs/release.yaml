@@ -63,7 +63,7 @@ spec:
                 spec:
                   # First start creates the database schema
                   httpGet:
-                    path: /healthz
+                    path: /  # 
                     port: *httpPort
                   periodSeconds: 10
                   failureThreshold: 30
@@ -72,7 +72,7 @@ spec:
                 custom: true
                 spec:
                   httpGet:
-                    path: /healthz
+                    path: /  
                     port: *httpPort
                   periodSeconds: 30
                   timeoutSeconds: 5
