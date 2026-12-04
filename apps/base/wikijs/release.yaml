@@ -62,18 +62,20 @@ spec:
                 custom: true
                 spec:
                   # First start creates the database schema
-                  httpGet:
-                    path: /  # 
+                  httpGet: &httpGet
+                    path: /
                     port: *httpPort
+                    httpHeaders:
+                      # Must match "Site Hostname" in Wiki.js Administration > General
+                      - name: Host
+                        value: ${wikijs_app_name}.${app_k8s_domain_name}
                   periodSeconds: 10
                   failureThreshold: 30
               liveness: &probe
                 enabled: true
                 custom: true
                 spec:
-                  httpGet:
-                    path: /  
-                    port: *httpPort
+                  httpGet: *httpGet
                   periodSeconds: 30
                   timeoutSeconds: 5
                   failureThreshold: 3
