@@ -199,8 +199,8 @@ spec:
         - https://photoprism.${app_swarm_domain_name}/
         - https://audiobookshelf.${app_swarm_domain_name}/
         - https://syncthing.${app_swarm_domain_name}
-        - https://podgrab-de.${app_swarm_domain_name}
-        - https://podfetch.${app_swarm_domain_name}
+        - https://podfetch-de.${app_swarm_domain_name}
+        - https://podfetch-fr.${app_swarm_domain_name}
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: Probe
