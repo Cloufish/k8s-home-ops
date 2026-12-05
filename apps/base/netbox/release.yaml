@@ -26,6 +26,8 @@ spec:
     timeout: 15m
   values:
     timeZone: Europe/Warsaw
+    # Keep this despite NetBox's "LOGIN_REQUIRED is deprecated" warning: the chart always renders
+    # LOGIN_REQUIRED and defaults it to false, which would allow anonymous read access.
     loginRequired: true
     # secret_key + email_password, and the admin user (username, email, password, api_token); see netbox-secret.yaml
     existingSecret: netbox-secret

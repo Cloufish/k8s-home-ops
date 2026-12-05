@@ -156,9 +156,22 @@ I'll try to create my own [Helm Charts](https://github.com/Cloufish/helm-charts)
 ### TODO: 
 - [X] [descheduler](https://github.com/kubernetes-sigs/descheduler)
 - [ ] NetBox
-    - [X] Set it up
     - [ ] Document Network configuration
+        - [ ] Add pfSense DHCP range
+        - [ ] Add DNS names to the remaining IPs (pfSense, switch, Keenetic, `truenas.home`)
+    - [ ] Document services
+        - [ ] Move the hand-made Longhorn BackupTarget `truenas-nfs` into Git (`infrastructure/configs/`)
+        - [ ] Active Directory on the Windows servers (DNS 53, Kerberos 88, LDAP 389)
+    - [ ] Second HAProxy VM: mark `192.168.1.160` as a VIP, add `haproxy-k8s-2` and the new `.158`/`.159` IPs
+    - [ ] Automation
+        - [ ] Set `API_TOKEN_PEPPERS` and create an API token (store it with SOPS)
+        - [ ] Scheduled Proxmox → NetBox sync of VMs, hosts and specs (read-only Proxmox token, e.g. n8n or the Proxbox plugin)
+        - [ ] Kubernetes → NetBox sync of nodes and MetalLB LoadBalancer IPs
+        - [ ] Use NetBox as the inventory source for Terraform and Ansible
+    - [ ] Test restoring the NetBox database from its S3 backup
 - [ ] Terraform k8s VMs Provisioning
+- [ ] Second HAProxy VM with keepalived
+- [ ] Install the QEMU agent in every VM
 - [ ] Test Ansible playbooks again for k8s Provisioning
 - [ ] Create human-written documentation on WikiJS
 - [ ] **Authelia**
