@@ -367,6 +367,11 @@ sections:
         icon: hl-home-assistant
         url: https://homeassistant.${app_swarm_domain_name}/
         statusCheckAllowInsecure: true
+      - title: n8n
+        description: Workflow automation
+        icon: hl-n8n
+        url: https://n8n.${app_swarm_domain_name}/
+        statusCheckAllowInsecure: true
       - title: Paperless-ngx
         description: Scans, OCRs and archives documents (Polish, German, English)
         icon: hl-paperless-ngx
