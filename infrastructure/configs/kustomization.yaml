@@ -7,3 +7,4 @@ resources:
   - ./longhorn-encrypted-storageclass.yaml
   - ./longhorn-replica-storageclasses.yaml
   - ./longhorn-recurring-jobs.yaml
+  - ./netbox-sync-rbac.yaml

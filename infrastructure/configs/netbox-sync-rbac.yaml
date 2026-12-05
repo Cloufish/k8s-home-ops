@@ -1,0 +1,46 @@
+---
+# Read-only access for the n8n "Kubernetes → NetBox Sync" workflow, which runs on the Swarm and calls the
+# API through the HAProxy VIP (https://192.168.1.160:6443). It lists nodes, LoadBalancer Services and the
+# MetalLB pools; Services and pools hold no secret values. Copy the token into the n8n credential
+# "Kubernetes netbox-sync" as "Bearer <token>":
+#   kubectl -n kube-system get secret netbox-sync-token -o jsonpath='{.data.token}' | base64 -d
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: netbox-sync
+  namespace: kube-system
+---
+# Long-lived token for the ServiceAccount above; delete the Secret to revoke it (Flux recreates it with a new token)
+apiVersion: v1
+kind: Secret
+type: kubernetes.io/service-account-token
+metadata:
+  name: netbox-sync-token
+  namespace: kube-system
+  annotations:
+    kubernetes.io/service-account.name: netbox-sync
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: netbox-sync-read
+rules:
+  - apiGroups: [""]
+    resources: [nodes, services]
+    verbs: [get, list]
+  - apiGroups: [metallb.io]
+    resources: [ipaddresspools]
+    verbs: [get, list]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: netbox-sync-read
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: netbox-sync-read
+subjects:
+  - kind: ServiceAccount
+    name: netbox-sync
+    namespace: kube-system
