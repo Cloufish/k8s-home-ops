@@ -47,13 +47,8 @@ spec:
               TZ: Europe/Warsaw
               UID: 1000
               GID: 1000
-              # API tokens for the proxmox-lists widgets (dashy-secret.yaml); Dashy substitutes DASHY_* values in
+              # API token for the proxmox-lists widgets (dashy-secret.yaml); Dashy substitutes DASHY_* values in
               # proxied widget requests. app-template's schema doesn't allow secretKeyRef.optional.
-              DASHY_PROXMOX_NAS_TOKEN:
-                valueFrom:
-                  secretKeyRef:
-                    name: dashy-secret
-                    key: DASHY_PROXMOX_NAS_TOKEN
               DASHY_PROXMOX_DATACENTER_TOKEN:
                 valueFrom:
                   secretKeyRef:
