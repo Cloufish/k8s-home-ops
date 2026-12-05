@@ -455,3 +455,8 @@ sections:
         icon: hl-unpackerr
         url: https://unpackerr.${app_swarm_domain_name}/
         statusCheckAllowInsecure: true
+      - title: Recyclarr
+        description: Syncs TRaSH Guides quality profiles and custom formats to Sonarr and Radarr
+        icon: hl-recyclarr
+        url: https://trash-guides.info/
+        statusCheck: false  # Recyclarr is a scheduled CLI job with no web UI, so nothing answers on its Traefik route
