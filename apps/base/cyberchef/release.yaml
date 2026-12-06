@@ -34,7 +34,7 @@ spec:
           app:
             image:
               repository: docker.io/mpepping/cyberchef
-              tag: v11.5.0
+              tag: v11.6.0
             env:
               TZ: Europe/Warsaw
             ports:
