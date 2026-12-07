@@ -46,11 +46,23 @@ spec:
         containers:
           app:
             image:
-              repository: icedream/composerize
-              tag: latest
+              # Only a "latest" tag is published (last pushed in 2018), so it's pinned by digest for Renovate
+              repository: docker.io/icedream/composerize
+              tag: latest@sha256:acd7d619e5a986811a9682703afcfa62289ca27e44e6f6a7015b786a5d9b8f89
             ports:
               - name: http
                 containerPort: &httpPort 8080
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /
+                    port: *httpPort
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+              readiness: *probe
             resources:
               requests:
                 cpu: 10m
@@ -71,3 +83,5 @@ spec:
         annotations:
           nginx.ingress.kubernetes.io/force-ssl-redirect: 'true'
           nginx.ingress.kubernetes.io/ssl-redirect: 'true'
+          nginx.ingress.kubernetes.io/auth-url: https://oauth2-proxy.cloufish.xyz/oauth2/auth
+          nginx.ingress.kubernetes.io/auth-signin: https://oauth2-proxy.cloufish.xyz/oauth2/start?rd=https://$host$request_uri
