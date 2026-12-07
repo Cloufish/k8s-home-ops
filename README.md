@@ -4,16 +4,16 @@
 
 _... managed by Flux and GitHub Actions_ :robot:
 
-
 </div>
 
 <br>
 
 This repository is for configuring and managing my cluster.
-And to learn more K8s concepts and GitOps, DevOps 
+And to learn more K8s concepts and GitOps, DevOps
 I'll try to create my own [Helm Charts](https://github.com/Cloufish/helm-charts)
 
-### INFRASTRUCTURE 
+### INFRASTRUCTURE
+
 <table>
     <tr>
         <th>Logo</th>
@@ -133,49 +133,46 @@ I'll try to create my own [Helm Charts](https://github.com/Cloufish/helm-charts)
 </table>
 
 ### STEPS TO DEPLOY NEW APPLICATION
+
 1. Define the `${APP_app_name}` variable in `clusters/production/apps.yaml` in `postBuild.substitute`
 2. Copy the existing application implementation in `apps/base/APP` and `apps/base/production` (OR `apps/base/staging`)
-3. Change the name of variables inside `release.yaml` by highlighting the APP keyword and using the shortcut Ctrl + Shift + L 
+3. Change the name of variables inside `release.yaml` by highlighting the APP keyword and using the shortcut Ctrl + Shift + L
 
 ### STEPS TO DEPLOY NEW INFRASTRUCTURE APPLICATION/CONTROLLER
+
 - When deploying infrastructure app, there's no distinction between production and staging.  
 
 1. You define your HelmRelease inside `infrastructure/controllers/release.yaml`  
-2.  You need to add a resource to your release.yaml inside `infrastructure/controllers/kustomization.yaml`  
+2. You need to add a resource to your release.yaml inside `infrastructure/controllers/kustomization.yaml`  
 3. Additional Resources need to be inside `infrastructure/configs/` and also need to be added to `infrastructure/configs/kustomization.yaml`
 
 ### HOW TO DECRYPT, ENCRYPT SECRETS WITH SOPS AND AGE
-1. Proceed with the initial guide https://fluxcd.io/flux/guides/mozilla-sops/
-> The following instructions are for WSL. If you are working on Linux, then it's better to use the VSCode Extension for SOPS. However, VSCode installed on Windows didn't detect SOPS in the WSL environment, and also on Windows 
+
+1. Proceed with the initial guide <https://fluxcd.io/flux/guides/mozilla-sops/>
+   > The following instructions are for WSL. If you are working on Linux, then it's better to use the VSCode Extension for SOPS. However, VSCode installed on Windows didn't detect SOPS in the WSL environment, and also on Windows
 2. Put your generated keys with `age` inside the default folder for SOPS keys, which is `$HOME/.config/sops/age/age.agekey`
 3. Configure the config file for `.sops.yaml` (Already in the repository). Put there your **public** `age` key
-4. In your `$HOME/.bashrc` set `export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/age.agekey"` 
+4. In your `$HOME/.bashrc` set `export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/age.agekey"`
 5. Use `sops decrypt secrets.yaml --output=secrets.yaml` or `sops encrypt secrets.yaml --output=secrets.yaml`
 6. However, **even better option** is to use a VSCode Extension to do this automatically (This is tricky in a Windows environment)
 
-### TODO: 
-- [X] [descheduler](https://github.com/kubernetes-sigs/descheduler)
+### TODO
+
 - [ ] NetBox
     - [ ] Document Network configuration
         - [ ] Add pfSense DHCP range
         - [ ] Add DNS names to the remaining IPs (pfSense, switch, Keenetic, `truenas.home`)
+        - [ ] Plan the VLANs and their prefixes in NetBox first, then configure pfSense and the switch from it
     - [ ] Document services
         - [ ] Move the hand-made Longhorn BackupTarget `truenas-nfs` into Git (`infrastructure/configs/`)
         - [ ] Active Directory on the Windows servers (DNS 53, Kerberos 88, LDAP 389)
+        - [ ] TrueNAS drives as inventory items on `pve-nas` with model, serial, bay and warranty date
     - [ ] Automation
-        - [X] Set `API_TOKEN_PEPPERS` and create an API token (store it with SOPS)
-        - [ ] Scheduled Proxmox → NetBox sync of VMs, hosts and specs (read-only Proxmox token, e.g. n8n or the Proxbox plugin)
-        - [ ] Kubernetes → NetBox sync of nodes and MetalLB LoadBalancer IPs
-        - [ ] Use NetBox as the inventory source for Terraform and Ansible
+        - [ ] Weekly drift check: pfSense ARP table and DHCP leases vs NetBox IPs (unknown devices, NetBox IPs that never answer)
     - [ ] Test restoring the NetBox database from its S3 backup
-- [X] Terraform k8s VMs Provisioning
-- [X] Second HAProxy VM with keepalived
-- [X] Install the QEMU agent in every VM
 - [ ] Test Ansible playbooks again for k8s Provisioning
 - [ ] Create human-written documentation on WikiJS
 - [ ] **Authelia**
-- [X] Lidify
-- [X] Backups of CloudNativePG Clusters
 - [ ] Networking
     - [ ] VLANs
     - [ ] Port Forwarding
@@ -186,9 +183,13 @@ I'll try to create my own [Helm Charts](https://github.com/Cloufish/helm-charts)
 - [ ] Integrate Coding LLM into VSCode
 
 ## Planned Purchases (from most important to least)
+
 - **Once you do the above To-Do List**
+
 ### Home Automation
+
 Total Cost
+
 - 1xRaspberry Pi with Camera Module
 - 3x Sensors
 - 2x Light Automation Kit
@@ -197,7 +198,9 @@ Total Cost
 - Tablet Wall Mount
 - 2x Smart Power Outlet
 - 2x Temperature Sensors
+
 #### Use Cases of Home Automation
+
 - Automate Passive Language Learning through automatic Podcasts when arriving to a room
 - Automate Transcription of Podcasts
 - Peace of mind
