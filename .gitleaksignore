@@ -1,0 +1,2 @@
+# False positive: the name of the Longhorn S3 credentials Secret, not a key (commit that moved the file to LF)
+9777e72e5b046526ad19f7fc316fb38838bce2e2:infrastructure/controllers/longhorn.yaml:generic-api-key:56
