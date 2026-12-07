@@ -45,6 +45,14 @@ find . -type f -name '*.yaml' -print0 | while IFS= read -r -d $'\0' file;
     yq e 'true' "$file" > /dev/null
 done
 
+echo "INFO - Checking that every app has a kustomization"
+for dir in ./apps/base/*/; do
+  if [[ ! -f "${dir}${kustomize_config}" ]]; then
+    echo "ERROR - ${dir} has no ${kustomize_config}: Flux never deploys it and this script never validates it"
+    exit 1
+  fi
+done
+
 echo "INFO - Validating clusters"
 find ./clusters -maxdepth 2 -type f -name '*.yaml' -print0 | while IFS= read -r -d $'\0' file;
   do
