@@ -382,7 +382,7 @@ sections:
         icon: hl-tandoor-recipes
         url: https://tandoor.${app_swarm_domain_name}
         statusCheckAllowInsecure: true
-    widgets:  
+    widgets:
       - type: minecraft-status
         options:
           title: Venity Network

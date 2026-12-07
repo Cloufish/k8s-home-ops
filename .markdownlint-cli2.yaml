@@ -1,0 +1,9 @@
+---
+# Used by the markdownlint job in .github/workflows/lint.yaml
+config:
+  MD007:
+    indent: 4  # nested TODO lists use 4 spaces
+  MD013: false  # long lines are fine in prose and tables
+  MD033: false  # the README uses HTML for the centred header and the tool tables
+  MD036: false
+  MD041: false  # the README starts with an HTML block

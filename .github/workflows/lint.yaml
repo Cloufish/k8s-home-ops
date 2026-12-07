@@ -11,25 +11,33 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Run markdownlint-cli2
+        uses: DavidAnson/markdownlint-cli2-action@v25.1.0
         with:
-          fetch-depth: 0  # So that it performs deep clone and can tell which files have changed
-      - name: Run markdownlint-cli
-        uses: raven-actions/actionlint@v2.2.0
+          globs: '**/*.md'  # rules in .markdownlint-cli2.yaml
   actionlint:
     name: actionlint
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-        with:
-          fetch-depth: 0  # So that it performs deep clone and can tell which files have changed
       - name: Run actionlint
         uses: raven-actions/actionlint@v2.2.0
   shellcheck:
     name: shellcheck
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v7
-      - name: Run actionlint
-        uses: ludeeus/action-shellcheck@master
+      - name: Run shellcheck
+        uses: ludeeus/action-shellcheck@2.0.0
+  yamllint:
+    name: yamllint
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Run yamllint
+        uses: ibiqlik/action-yamllint@v3.1.1
+        with:
+          config_file: .yamllint.yaml  # skips SOPS-encrypted Secrets and the generated Flux components
