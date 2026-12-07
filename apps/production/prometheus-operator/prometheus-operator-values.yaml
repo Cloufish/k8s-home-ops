@@ -27,6 +27,8 @@ spec:
         annotations:
           nginx.ingress.kubernetes.io/force-ssl-redirect: 'true'
           nginx.ingress.kubernetes.io/ssl-redirect: 'true'
+          nginx.ingress.kubernetes.io/auth-url: https://oauth2-proxy.cloufish.xyz/oauth2/auth
+          nginx.ingress.kubernetes.io/auth-signin: https://oauth2-proxy.cloufish.xyz/oauth2/start?rd=https://$host$request_uri
         hosts: ['grafana.${app_k8s_domain_name}']
         tls:
           - secretName: wildcard-${default_k8s_cert_name}
@@ -38,6 +40,8 @@ spec:
         annotations:
           nginx.ingress.kubernetes.io/force-ssl-redirect: 'true'
           nginx.ingress.kubernetes.io/ssl-redirect: 'true'
+          nginx.ingress.kubernetes.io/auth-url: https://oauth2-proxy.cloufish.xyz/oauth2/auth
+          nginx.ingress.kubernetes.io/auth-signin: https://oauth2-proxy.cloufish.xyz/oauth2/start?rd=https://$host$request_uri
         hosts: ['alertmanager.${app_k8s_domain_name}']
         tls:
           - secretName: wildcard-${default_k8s_cert_name}
@@ -143,6 +147,8 @@ spec:
         annotations:
           nginx.ingress.kubernetes.io/force-ssl-redirect: 'true'
           nginx.ingress.kubernetes.io/ssl-redirect: 'true'
+          nginx.ingress.kubernetes.io/auth-url: https://oauth2-proxy.cloufish.xyz/oauth2/auth
+          nginx.ingress.kubernetes.io/auth-signin: https://oauth2-proxy.cloufish.xyz/oauth2/start?rd=https://$host$request_uri
         hosts: ['prometheus.${app_k8s_domain_name}']
         tls:
           - secretName: wildcard-${default_k8s_cert_name}
