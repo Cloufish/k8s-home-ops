@@ -17,7 +17,7 @@ metadata:
   name: backup-default
   namespace: longhorn
 spec:
-  cron: 0 0 1/5 * ?
+  cron: 0 10 1/5 * ?
   task: backup
   groups: [default]
   retain: 2
