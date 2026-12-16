@@ -77,9 +77,13 @@ spec:
                 custom: true
                 spec:
                   # First start runs migrations and installs the Polish OCR data
+                  # The Host header must match PAPERLESS_URL, otherwise Django answers 400 (DisallowedHost)
                   httpGet:
                     path: /
                     port: *httpPort
+                    httpHeaders:
+                      - name: Host
+                        value: ${paperless_app_name}.${app_k8s_domain_name}
                   periodSeconds: 10
                   failureThreshold: 60
               liveness: &probe
@@ -89,6 +93,9 @@ spec:
                   httpGet:
                     path: /
                     port: *httpPort
+                    httpHeaders:
+                      - name: Host
+                        value: ${paperless_app_name}.${app_k8s_domain_name}
                   periodSeconds: 30
                   timeoutSeconds: 10
                   failureThreshold: 3
