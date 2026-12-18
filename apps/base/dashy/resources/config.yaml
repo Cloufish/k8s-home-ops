@@ -34,11 +34,11 @@ sections:
       - title: Keenetic Access Point
         description: Keenetic Runner 4G in access point mode (Wi-Fi), uplink to pfSense LAN2
         icon: hl-keenetic
-        url: http://192.168.1.20
+        url: http://192.168.10.20
       - title: TP-Link SG2218
         description: Managed switch
         icon: hl-tp-link
-        url: http://192.168.1.15
+        url: http://192.168.10.15
       - title: Proxmox on NAS
         description: RAM 32GB, Storage 256GB NVMe + 4x4TB, 1TB and 2TB USB HDDs, 12 vCPUs
         icon: https://f6.allesedv.com/16/proxmox.com

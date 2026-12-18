@@ -64,13 +64,12 @@ spec:
     replicaCount: 3  # every protected ingress authenticates through it
     image:
       repository: quay.io/oauth2-proxy/oauth2-proxy
-    # Configure Kubernetes liveness and readiness probes.
+    # Kubernetes liveness and readiness probes (chart defaults: /ping and /ready)
     # Ref: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-probes/
-    # Disable both when deploying with Istio 1.0 mTLS. https://istio.io/help/faq/security/#k8s-health-checks
     livenessProbe:
-      enabled: false
+      enabled: true
     readinessProbe:
-      enabled: false
+      enabled: true
     metrics:
       servicemonitor:
         enabled: true
