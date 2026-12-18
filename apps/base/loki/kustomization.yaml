@@ -2,4 +2,13 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: ${loki_app_name}
-resources: [./release.yaml]
+resources: [./release.yaml, ./pfsense-rules.yaml]
+# Grafana's dashboard sidecar loads ConfigMaps labelled grafana_dashboard=1 from every namespace.
+# The dashboard picks the Loki datasource through a $datasource variable; don't write ${...} in it, Flux would substitute it.
+configMapGenerator:
+  - name: grafana-dashboard-pfsense
+    files: [./dashboards/pfsense-firewall.json]
+    options:
+      disableNameSuffixHash: true
+      labels:
+        grafana_dashboard: '1'

@@ -47,6 +47,19 @@ spec:
       compactor:
         retention_enabled: true
         delete_request_store: filesystem
+      # Log-based alerts (pfsense-rules.yaml), sent to the same Alertmanager as the Prometheus alerts.
+      # The rules sidecar writes ConfigMaps labelled loki_rule into /rules/fake ("fake" is the tenant when auth is off).
+      rulerConfig:
+        storage:
+          type: local
+          local:
+            directory: /rules
+        rule_path: /var/loki/ruler-scratch
+        alertmanager_url: http://${prometheus_operator_app_name}-kube-p-alertmanager.${prometheus_operator_app_name}.svc:9093
+        enable_api: true
+    sidecar:
+      rules:
+        folder: /rules/fake
     singleBinary:
       replicas: 1  # More than 1 requires object storage
       persistence:

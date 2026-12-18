@@ -114,7 +114,59 @@ spec:
               labels                 = { job = "syslog/pfsense" }
             }
             relabel_rules = loki.relabel.syslog.rules
-            forward_to    = [loki.write.default.receiver]
+            forward_to    = [loki.process.pfsense.receiver]
+          }
+
+          // Parses pfSense firewall lines (filterlog CSV) so dashboards and alerts don't need regexes.
+          // Labels: vlan (interface name mapped to the VLAN), action (block/pass).
+          // Structured metadata: dir, proto, src, dst, dport.
+          loki.process "pfsense" {
+            forward_to = [loki.write.default.receiver]
+
+            // IPv4: rule,subrule,anchor,tracker,iface,reason,action,dir,4,tos,ecn,ttl,id,offset,flags,protonum,proto,length,src,dst[,sport,dport,...]
+            stage.match {
+              selector = `{app="filterlog"} |~ "^([^,]*,){8}4,"`
+              stage.regex {
+                expression = `^(?:[^,]*,){4}(?P<iface>[^,]*),[^,]*,(?P<action>[^,]*),(?P<dir>[^,]*),4,(?:[^,]*,){7}(?P<proto>[^,]*),[^,]*,(?P<src>[^,]*),(?P<dst>[^,]*)`
+              }
+            }
+            stage.match {
+              selector = `{app="filterlog"} |~ "^([^,]*,){8}4,([^,]*,){7}(tcp|udp),"`
+              stage.regex {
+                expression = `^(?:[^,]*,){20}[^,]*,(?P<dport>[^,]*)`
+              }
+            }
+            // IPv6: rule,subrule,anchor,tracker,iface,reason,action,dir,6,class,flowlabel,hoplimit,proto,protonum,length,src,dst[,sport,dport,...]
+            stage.match {
+              selector = `{app="filterlog"} |~ "^([^,]*,){8}6,"`
+              stage.regex {
+                expression = `^(?:[^,]*,){4}(?P<iface>[^,]*),[^,]*,(?P<action>[^,]*),(?P<dir>[^,]*),6,(?:[^,]*,){3}(?P<proto>[^,]*),[^,]*,[^,]*,(?P<src>[^,]*),(?P<dst>[^,]*)`
+              }
+            }
+            stage.match {
+              selector = `{app="filterlog"} |~ "^([^,]*,){8}6,([^,]*,){3}(TCP|UDP|tcp|udp),"`
+              stage.regex {
+                expression = `^(?:[^,]*,){17}[^,]*,(?P<dport>[^,]*)`
+              }
+            }
+            stage.match {
+              selector = `{app="filterlog"}`
+              // Netgate 2100: pppoe0 is the WAN (PPPoE over mvneta0, which only sees the modem), mvneta1 is LAN (VLAN 1)
+              stage.template {
+                source   = "vlan"
+                template = `{{ $i := printf "%v" .iface }}{{ if eq $i "pppoe0" }}WAN{{ else if eq $i "mvneta0" }}WAN_MODEM{{ else if eq $i "mvneta1" }}LAN{{ else if eq $i "mvneta1.10" }}MANAGEMENT{{ else if eq $i "mvneta1.20" }}TRUSTED{{ else if eq $i "mvneta1.30" }}IOT{{ else if eq $i "mvneta1.40" }}GUEST{{ else if eq $i "mvneta1.50" }}LAB{{ else }}{{ $i }}{{ end }}`
+              }
+              stage.template {
+                source   = "proto"
+                template = `{{ ToLower (printf "%v" .proto) }}`
+              }
+              stage.labels {
+                values = { vlan = "", action = "" }
+              }
+              stage.structured_metadata {
+                values = { dir = "", proto = "", src = "", dst = "", dport = "" }
+              }
+            }
           }
 
           loki.write "default" {

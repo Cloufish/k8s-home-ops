@@ -1,0 +1,534 @@
+{
+  "title": "pfSense Firewall",
+  "uid": "pfsense-firewall",
+  "tags": [
+    "pfsense",
+    "network",
+    "loki"
+  ],
+  "description": "pfSense syslog received by Alloy (192.168.1.243). Labels vlan/action and src/dst/dport metadata are added in apps/base/alloy/release.yaml.",
+  "timezone": "browser",
+  "schemaVersion": 39,
+  "editable": true,
+  "refresh": "1m",
+  "time": {
+    "from": "now-24h",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "datasource",
+        "label": "Loki",
+        "type": "datasource",
+        "query": "loki",
+        "current": {
+          "text": "Loki",
+          "value": "Loki"
+        },
+        "hide": 0
+      }
+    ]
+  },
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Blocked from the internet",
+      "description": "Unsolicited inbound packets dropped on the WAN in the selected time range.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "$datasource"
+          },
+          "expr": "sum(count_over_time({job=\"syslog/pfsense\", app=\"filterlog\", action=\"block\", vlan=~\"WAN.*\"} [$__range]))",
+          "queryType": "instant"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "0",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "blue"
+          }
+        },
+        "overrides": []
+      },
+      "id": 1,
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "$datasource"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Blocked inside the network",
+      "description": "Packets from your own VLANs that hit a block rule (only rules with logging enabled, plus the default deny).",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "$datasource"
+          },
+          "expr": "sum(count_over_time({job=\"syslog/pfsense\", app=\"filterlog\", action=\"block\", vlan=~\"LAN|MANAGEMENT|TRUSTED|IOT|GUEST|LAB\"} [$__range]))",
+          "queryType": "instant"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "0",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "orange"
+          }
+        },
+        "overrides": []
+      },
+      "id": 2,
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "$datasource"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Blocked towards MANAGEMENT",
+      "description": "Attempts from other VLANs to reach 192.168.10.0/24. Should be 0 (alert PfSenseBlockedToManagement).",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "$datasource"
+          },
+          "expr": "sum(count_over_time({job=\"syslog/pfsense\", app=\"filterlog\", action=\"block\", vlan!~\"MANAGEMENT|WAN.*\"} | dst=~`192\\.168\\.10\\..+` [$__range]))",
+          "queryType": "instant"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "0",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          }
+        },
+        "overrides": []
+      },
+      "id": 3,
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "$datasource"
+      }
+    },
+    {
+      "type": "stat",
+      "title": "Failed logins",
+      "description": "Web UI and SSH login failures and sshguard blocks (alert PfSenseLoginFailures).",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "$datasource"
+          },
+          "expr": "sum(count_over_time({job=\"syslog/pfsense\", app!=\"filterlog\"} |~ `(?i)authentication error|failed password|invalid user|attack from` [$__range]))",
+          "queryType": "instant"
+        }
+      ],
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ]
+        },
+        "colorMode": "value",
+        "graphMode": "none"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "noValue": "0",
+          "color": {
+            "mode": "fixed",
+            "fixedColor": "red"
+          }
+        },
+        "overrides": []
+      },
+      "id": 4,
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "$datasource"
+      }
+    },
+    {
+      "type": "timeseries",
+      "title": "Blocks per VLAN",
+      "description": "Blocked packets per interface. WAN is the internet side, WAN_MODEM the link to the ISP modem.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "$datasource"
+          },
+          "expr": "sum by (vlan) (count_over_time({job=\"syslog/pfsense\", app=\"filterlog\", action=\"block\"} [$__interval]))",
+          "queryType": "range",
+          "legendFormat": "{{vlan}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "bars",
+            "fillOpacity": 80,
+            "stacking": {
+              "mode": "normal"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "table",
+          "placement": "right",
+          "calcs": [
+            "sum"
+          ]
+        },
+        "tooltip": {
+          "mode": "multi"
+        }
+      },
+      "id": 5,
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "$datasource"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Top blocked internal sources",
+      "description": "Your devices that hit block rules most, ignoring multicast and broadcast.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "$datasource"
+          },
+          "expr": "topk(15, sum by (vlan, src) (count_over_time({job=\"syslog/pfsense\", app=\"filterlog\", action=\"block\", vlan=~\"LAN|MANAGEMENT|TRUSTED|IOT|GUEST|LAB\"} | dst!~`(22[4-9]|23[0-9]|255)\\..*|(?i)ff[0-9a-f]{2}:.*` [$__range])))",
+          "queryType": "instant"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "Value": "Blocks"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Blocks",
+                "desc": true
+              }
+            ]
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "id": 6,
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 8,
+        "h": 9
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "$datasource"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Top blocked internal destinations",
+      "description": "What your devices tried to reach and were not allowed to.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "$datasource"
+          },
+          "expr": "topk(15, sum by (vlan, dst, proto, dport) (count_over_time({job=\"syslog/pfsense\", app=\"filterlog\", action=\"block\", vlan=~\"LAN|MANAGEMENT|TRUSTED|IOT|GUEST|LAB\"} | dst!~`(22[4-9]|23[0-9]|255)\\..*|(?i)ff[0-9a-f]{2}:.*` [$__range])))",
+          "queryType": "instant"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "Value": "Blocks"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Blocks",
+                "desc": true
+              }
+            ]
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "id": 7,
+      "gridPos": {
+        "x": 8,
+        "y": 12,
+        "w": 8,
+        "h": 9
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "$datasource"
+      }
+    },
+    {
+      "type": "table",
+      "title": "Top probed ports from the internet",
+      "description": "Ports scanners on the internet tried most.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "$datasource"
+          },
+          "expr": "topk(15, sum by (proto, dport) (count_over_time({job=\"syslog/pfsense\", app=\"filterlog\", action=\"block\", vlan=~\"WAN.*\"} | proto=~\"tcp|udp\" [$__range])))",
+          "queryType": "instant"
+        }
+      ],
+      "transformations": [
+        {
+          "id": "labelsToFields",
+          "options": {
+            "mode": "columns"
+          }
+        },
+        {
+          "id": "organize",
+          "options": {
+            "excludeByName": {
+              "Time": true
+            },
+            "renameByName": {
+              "Value": "Blocks"
+            }
+          }
+        },
+        {
+          "id": "sortBy",
+          "options": {
+            "sort": [
+              {
+                "field": "Blocks",
+                "desc": true
+              }
+            ]
+          }
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true
+      },
+      "id": 8,
+      "gridPos": {
+        "x": 16,
+        "y": 12,
+        "w": 8,
+        "h": 9
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "$datasource"
+      }
+    },
+    {
+      "type": "logs",
+      "title": "Internal blocks",
+      "description": "Latest blocked packets from inside the network.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "$datasource"
+          },
+          "expr": "{job=\"syslog/pfsense\", app=\"filterlog\", action=\"block\", vlan=~\"LAN|MANAGEMENT|TRUSTED|IOT|GUEST|LAB\"} | line_format \"{{.vlan}}  {{.src}} -> {{.dst}}:{{.dport}} {{.proto}}\"",
+          "queryType": "range"
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending",
+        "enableLogDetails": true
+      },
+      "id": 9,
+      "gridPos": {
+        "x": 0,
+        "y": 21,
+        "w": 12,
+        "h": 10
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "$datasource"
+      }
+    },
+    {
+      "type": "logs",
+      "title": "System, DNS, DHCP and login events",
+      "description": "Everything pfSense sends except firewall lines.",
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": {
+            "type": "loki",
+            "uid": "$datasource"
+          },
+          "expr": "{job=\"syslog/pfsense\", app!=\"filterlog\"}",
+          "queryType": "range"
+        }
+      ],
+      "options": {
+        "showTime": true,
+        "wrapLogMessage": true,
+        "sortOrder": "Descending",
+        "enableLogDetails": true
+      },
+      "id": 10,
+      "gridPos": {
+        "x": 12,
+        "y": 21,
+        "w": 12,
+        "h": 10
+      },
+      "datasource": {
+        "type": "loki",
+        "uid": "$datasource"
+      }
+    }
+  ]
+}
