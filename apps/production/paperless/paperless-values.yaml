@@ -19,3 +19,12 @@ spec:
         tls:
           - hosts: ['${paperless_app_name}.${app_k8s_domain_name}']
             secretName: wildcard-${default_k8s_cert_name}
+      api:
+        hosts:
+          - host: ${paperless_app_name}.${app_k8s_domain_name}
+            paths:
+              - path: /api/
+                pathType: Prefix
+        tls:
+          - hosts: ['${paperless_app_name}.${app_k8s_domain_name}']
+            secretName: wildcard-${default_k8s_cert_name}

@@ -1,0 +1,53 @@
+---
+# The Prometheus and Alertmanager UIs are behind oauth2-proxy (prometheus-operator-values.yaml). Their HTTP APIs
+# stay outside it: the n8n workflows on the Swarm (Alert Triage, Longhorn and CloudNativePG failure explainers)
+# query /api/v1 and /api/v2 without a browser login. ingress-nginx merges these /api/ paths into the same hosts.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: prometheus-api
+  namespace: ${prometheus_operator_app_name}
+  annotations:
+    nginx.ingress.kubernetes.io/force-ssl-redirect: 'true'
+    nginx.ingress.kubernetes.io/ssl-redirect: 'true'
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: prometheus.${app_k8s_domain_name}
+      http:
+        paths:
+          - path: /api/
+            pathType: Prefix
+            backend:
+              service:
+                name: ${prometheus_operator_app_name}-kube-p-prometheus
+                port:
+                  number: 9090
+  tls:
+    - hosts: ['prometheus.${app_k8s_domain_name}']
+      secretName: wildcard-${default_k8s_cert_name}
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: alertmanager-api
+  namespace: ${prometheus_operator_app_name}
+  annotations:
+    nginx.ingress.kubernetes.io/force-ssl-redirect: 'true'
+    nginx.ingress.kubernetes.io/ssl-redirect: 'true'
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: alertmanager.${app_k8s_domain_name}
+      http:
+        paths:
+          - path: /api/
+            pathType: Prefix
+            backend:
+              service:
+                name: ${prometheus_operator_app_name}-kube-p-alertmanager
+                port:
+                  number: 9093
+  tls:
+    - hosts: ['alertmanager.${app_k8s_domain_name}']
+      secretName: wildcard-${default_k8s_cert_name}
