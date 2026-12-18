@@ -18,6 +18,11 @@ spec:
       paths:
         # Chart defaults plus /ready, which Dashy and the blackbox probe use as health check
         distributor: [/api/prom/push, /loki/api/v1/push, /otlp/v1/logs, /ui, /ready]
+        # The chart also exposes these by default, without any login: reading every log, the rules and the delete API.
+        # Queries go through query-ingress.yaml (basic auth) instead; Grafana and the ruler use the in-cluster Service.
+        queryFrontend: []
+        ruler: []
+        compactor: []
       hosts: ['loki.${app_k8s_domain_name}']
       tls:
         - hosts: ['loki.${app_k8s_domain_name}']
