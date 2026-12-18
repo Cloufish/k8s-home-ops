@@ -85,6 +85,12 @@ spec:
               continue: true
               group_interval: 15m
               repeat_interval: 24h
+            # Trivy Operator findings (apps/base/trivy-operator/alerts.yaml) last until an image is updated, so they go to
+            # Telegram once a day and skip the triage agent, which would otherwise open a PR per vulnerable image
+            - matchers: ['category = "security"']
+              receiver: telegram
+              group_interval: 1h
+              repeat_interval: 24h
             # Everything else goes to n8n's "Alert Triage Agent", which explains new alerts and opens PRs with fixes
             - matchers: ['severity =~ "critical|warning"']
               receiver: n8n-alert-triage

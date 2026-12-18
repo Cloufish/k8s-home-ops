@@ -44,6 +44,7 @@ spec:
       wikijs_app_name: wikijs
       excalidraw_app_name: excalidraw
       searxng_app_name: searxng
+      trivy_operator_app_name: trivy-operator
   decryption:
     provider: sops
     secretRef:

@@ -1,0 +1,46 @@
+---
+# Alerts on Trivy Operator findings (release.yaml). The counts only include vulnerabilities with a fix (trivy.ignoreUnfixed).
+# max_over_time keeps an alert firing across the daily rescan, when a report is deleted and briefly missing.
+# Alertmanager sends these to Telegram once a day instead of every hour (route in apps/production/prometheus-operator/prometheus-operator-values.yaml).
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: trivy-operator-alerts
+spec:
+  groups:
+    - name: trivy-operator
+      rules:
+        - alert: TrivyCriticalVulnerabilities
+          expr: |
+            max by (namespace, image_repository, image_tag) (
+              max_over_time(trivy_image_vulnerabilities{severity="Critical"}[2h])
+            ) > 0
+          for: 1h
+          labels:
+            severity: warning
+            category: security
+          annotations:
+            summary: '{{ $labels.image_repository }}:{{ $labels.image_tag }} in {{ $labels.namespace }} has {{ $value }} fixable critical vulnerabilities'
+            description: 'Update the image to a version with the fixes. List them: kubectl -n {{ $labels.namespace }} get vulnerabilityreports -o wide'
+        - alert: TrivyExposedSecrets
+          # A secret (key, token, password) baked into an image layer
+          expr: |
+            max by (namespace, image_repository, image_tag) (
+              max_over_time(trivy_image_exposedsecrets{severity=~"Critical|High"}[2h])
+            ) > 0
+          for: 1h
+          labels:
+            severity: warning
+            category: security
+          annotations:
+            summary: '{{ $labels.image_repository }}:{{ $labels.image_tag }} in {{ $labels.namespace }} contains {{ $value }} exposed secrets'
+            description: 'Check what was found: kubectl -n {{ $labels.namespace }} get exposedsecretreports -o yaml. If the secret is yours, rotate it.'
+        - alert: TrivyOperatorDown
+          expr: absent(up{job="trivy-operator"} == 1)
+          for: 30m
+          labels:
+            severity: warning
+            category: security
+          annotations:
+            summary: Trivy Operator is not running, so the cluster is not being scanned
+            description: 'Check: kubectl -n ${trivy_operator_app_name} get pods; kubectl -n ${trivy_operator_app_name} logs deploy/trivy-operator'
