@@ -27,6 +27,12 @@ spec:
   values:
     alloy:
       enableReporting: false
+      # Syslog listener (loki.source.syslog below); exposed on the LAN by syslog-service.yaml
+      extraPorts:
+        - name: syslog-udp
+          port: 5514
+          targetPort: 5514
+          protocol: UDP
       resources:
         requests:
           cpu: 25m
@@ -78,6 +84,37 @@ spec:
           loki.source.kubernetes "pods" {
             targets    = discovery.relabel.pods.output
             forward_to = [loki.write.default.receiver]
+          }
+
+          // Syslog from pfSense (Status > System Logs > Settings > Remote log servers: 192.168.1.243).
+          // pfSense must send RFC 5424 (General Logging Options > Log Message Format: syslog (RFC 5424)).
+          // The syslog-lb Service (syslog-service.yaml) gives the listener a fixed LAN IP; any Alloy pod can receive.
+          loki.relabel "syslog" {
+            forward_to = []
+            rule {
+              source_labels = ["__syslog_message_hostname"]
+              target_label  = "host"
+            }
+            rule {
+              // filterlog (firewall), unbound (DNS), dhcpd, php-fpm (web UI logins), sshd, ...
+              source_labels = ["__syslog_message_app_name"]
+              target_label  = "app"
+            }
+            rule {
+              source_labels = ["__syslog_message_severity"]
+              target_label  = "level"
+            }
+          }
+
+          loki.source.syslog "network" {
+            listener {
+              address                = "0.0.0.0:5514"
+              protocol               = "udp"
+              use_incoming_timestamp = true
+              labels                 = { job = "syslog/pfsense" }
+            }
+            relabel_rules = loki.relabel.syslog.rules
+            forward_to    = [loki.write.default.receiver]
           }
 
           loki.write "default" {

@@ -1,0 +1,22 @@
+---
+# Fixed LAN address for Alloy's syslog listener, so pfSense (and later other devices) can send logs to 192.168.1.243:514.
+# Syslog is plain UDP and can't go through ingress-nginx, so a hostname like alloy.<domain> would not reach it.
+# Only the syslog port is exposed here; the Alloy UI stays behind the ingress and oauth2-proxy.
+apiVersion: v1
+kind: Service
+metadata:
+  name: alloy-syslog
+  annotations:
+    metallb.io/loadBalancerIPs: 192.168.1.243  # MetalLB pool first-pool, 192.168.1.240-250
+spec:
+  type: LoadBalancer
+  # Keeps the sender's IP instead of the node's; every node runs an Alloy pod (DaemonSet), so no node drops traffic
+  externalTrafficPolicy: Local
+  selector:
+    app.kubernetes.io/name: alloy
+    app.kubernetes.io/instance: alloy
+  ports:
+    - name: syslog-udp
+      port: 514
+      targetPort: 5514
+      protocol: UDP
