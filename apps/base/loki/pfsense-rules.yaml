@@ -1,0 +1,72 @@
+---
+# Loki alerting rules on pfSense syslog (received by Alloy, apps/base/alloy/release.yaml, which adds the vlan/action
+# labels and the src/dst/dport structured metadata). Loaded by the Loki rules sidecar, evaluated by the Loki ruler
+# and sent to Alertmanager, so they reach Telegram like the Prometheus alerts.
+# Blocks only show up for rules with logging enabled in pfSense, plus the default deny rule.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: loki-rules-pfsense
+  labels:
+    loki_rule: '1'
+data:
+  pfsense.yaml: |
+    groups:
+      - name: pfsense
+        interval: 1m
+        rules:
+          - alert: PfSenseBlockedToManagement
+            # Something outside MANAGEMENT tried to reach the switch, the access point or another management address
+            expr: |
+              sum by (vlan, src, dst, dport) (
+                count_over_time({job="syslog/pfsense", app="filterlog", action="block", vlan!~"MANAGEMENT|WAN.*"} | dst=~`192\.168\.10\..+` [10m])
+              ) > 0
+            labels:
+              severity: warning
+              category: network
+            annotations:
+              summary: 'pfSense blocked {{ $labels.src }} ({{ $labels.vlan }}) from reaching management address {{ $labels.dst }}:{{ $labels.dport }}'
+              description: 'Only MANAGEMENT may reach 192.168.10.0/24. If {{ $labels.src }} is not one of your devices doing something expected, check it. Grafana: pfSense Firewall dashboard.'
+          - alert: PfSenseLoginFailures
+            # Web UI login failures (php-fpm), SSH failures and sshguard blocks
+            expr: |
+              sum by (app) (
+                count_over_time({job="syslog/pfsense", app!="filterlog"} |~ `(?i)authentication error|failed password|invalid user|attack from` [15m])
+              ) > 0
+            labels:
+              severity: warning
+              category: network
+            annotations:
+              summary: 'Failed logins on pfSense ({{ $labels.app }}): {{ $value }} in the last 15 minutes'
+              description: 'Someone tried to log in to pfSense and failed. Check Grafana Explore: {job="syslog/pfsense", app="{{ $labels.app }}"}'
+          - alert: PfSenseInternalHostManyBlocks
+            # A device inside the network hitting many blocked destinations: a misconfiguration, or something scanning
+            expr: |
+              sum by (vlan, src) (
+                count_over_time({job="syslog/pfsense", app="filterlog", action="block", vlan=~"LAN|MANAGEMENT|TRUSTED|IOT|GUEST|LAB"} | dst!~`(22[4-9]|23[0-9]|255)\..*|(?i)ff[0-9a-f]{2}:.*` [15m])
+              ) > 200
+            labels:
+              severity: warning
+              category: network
+            annotations:
+              summary: '{{ $labels.src }} ({{ $labels.vlan }}) was blocked {{ $value }} times in 15 minutes'
+              description: 'An internal device keeps hitting firewall blocks. See what it tries to reach in the pfSense Firewall dashboard (Top blocked internal sources) or Explore: {job="syslog/pfsense", vlan="{{ $labels.vlan }}"} | src="{{ $labels.src }}"'
+          - alert: PfSenseGatewayAlarm
+            # dpinger raises an alarm when the WAN gateway has high loss or latency
+            expr: |
+              sum by (app) (count_over_time({job="syslog/pfsense", app="dpinger"} |~ `(?i)alarm` [10m])) > 0
+            labels:
+              severity: warning
+              category: network
+            annotations:
+              summary: 'pfSense reported a WAN gateway alarm (loss or latency)'
+              description: 'Check Status > Gateways in pfSense, or Explore: {job="syslog/pfsense", app="dpinger"}'
+          - alert: PfSenseSyslogSilent
+            # pfSense stopped sending logs, or Alloy's syslog listener (192.168.1.243) is not receiving them
+            expr: absent_over_time({job="syslog/pfsense"}[2h])
+            labels:
+              severity: warning
+              category: network
+            annotations:
+              summary: 'No logs from pfSense for 2 hours'
+              description: 'Check pfSense Status > System Logs > Settings (remote log server 192.168.1.243) and: kubectl -n alloy get svc alloy-syslog; kubectl -n alloy logs ds/alloy | grep syslog'
