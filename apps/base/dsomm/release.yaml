@@ -34,10 +34,22 @@ spec:
           app:
             image:
               repository: wurstbrot/dsomm
-              tag: 5.0.0
+              tag: 5.0.0@sha256:8932e3d3b804f921b04c1264c3c13f1e59a60469455c0790419d29ca99efe1ea
             ports:
               - name: http
                 containerPort: &httpPort 8080
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /
+                    port: *httpPort
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness: *probe
             resources:
               requests:
                 cpu: 10m
@@ -60,12 +72,4 @@ spec:
           nginx.ingress.kubernetes.io/ssl-redirect: 'true'
           nginx.ingress.kubernetes.io/auth-url: http://oauth2-proxy.oauth2-proxy.svc.cluster.local/oauth2/auth
           nginx.ingress.kubernetes.io/auth-signin: https://oauth2-proxy.cloufish.xyz/oauth2/start?rd=https://$host$request_uri
-    persistence:
-      config:
-        enabled: true
-        type: persistentVolumeClaim
-        storageClass: longhorn
-        accessMode: ReadWriteOnce
-        size: 3Gi
-        globalMounts:
-          - path: /app
+    # No persistence: DSOMM is a static site served by Caddy from /srv and writes nothing to disk
