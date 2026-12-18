@@ -77,18 +77,20 @@ spec:
                 custom: true
                 spec:
                   # First start runs migrations and installs the Polish OCR data
-                  httpGet:
+                  httpGet: &httpGet
                     path: /
                     port: *httpPort
+                    # Paperless only accepts the host from PAPERLESS_URL; the pod IP gets 400 DisallowedHost
+                    httpHeaders:
+                      - name: Host
+                        value: ${paperless_app_name}.${app_k8s_domain_name}
                   periodSeconds: 10
                   failureThreshold: 60
               liveness: &probe
                 enabled: true
                 custom: true
                 spec:
-                  httpGet:
-                    path: /
-                    port: *httpPort
+                  httpGet: *httpGet
                   periodSeconds: 30
                   timeoutSeconds: 10
                   failureThreshold: 3
