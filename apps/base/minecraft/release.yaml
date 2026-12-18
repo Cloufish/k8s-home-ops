@@ -26,10 +26,15 @@ spec:
       retries: 3
   values:
     # Image: itzg/minecraft-server, see https://docker-minecraft-server.readthedocs.io/ for the options below
+    # Pinned so a restart can't pull a new image or upgrade the world on its own; the chart version is pinned in the production overlay
+    image:
+      repository: itzg/minecraft-server
+      tag: 2026.12.0@sha256:a24eddcd8030a3d1debf24ab0a569203838481abf77bcf8225c9ee4254b066b1
     minecraftServer:
       eula: 'TRUE'  # https://aka.ms/MinecraftEULA
       type: PAPER
-      version: LATEST
+      # The version the world was last run on (paper-26.3-211.jar in the data volume); bump it on purpose, after a backup
+      version: '26.3'
       memory: 2048M  # JVM heap; keep the memory request/limit about 0.5-1Gi above it
       difficulty: normal
       motd: Minecraft on k8s-home-ops

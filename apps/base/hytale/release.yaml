@@ -41,7 +41,7 @@ spec:
           app:
             image:
               repository: docker.io/gameservermanagers/gameserver
-              tag: hyt
+              tag: hyt@sha256:e861eff50e1bd7f79616fc83d136311f7ae53c606738d1956baa307f8ed71e1e
             env:
               TZ: Europe/Warsaw
               # The JVM defaults to a quarter of the memory limit as heap

@@ -43,11 +43,10 @@ spec:
           app:
             image:
               repository: dpage/pgadmin4
-              tag: 9.19
+              tag: "9.19@sha256:3591b3d02910dcd817dec6fcaa681c278ba6966945283dd0ea0042731c330c83"
             env:
               TZ: Europe/Warsaw
-#              PGADMIN_CONFIG_AUTHENTICATION_SOURCES: "['oauth2']"
-              PGADMIN_CONFIG_CONSOLE_LOG_LEVEL: 10
+              # Kept off on purpose: it ties the session to the client IP, which changes behind ingress-nginx and SNAT
               PGADMIN_CONFIG_ENHANCED_COOKIE_PROTECTION: 'False'
             envFrom:
               - secretRef:
@@ -55,6 +54,28 @@ spec:
             ports:
               - name: http
                 containerPort: &httpPort 80
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /misc/ping
+                    port: *httpPort
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness: *probe
+              # The first start runs the database migrations
+              startup:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /misc/ping
+                    port: *httpPort
+                  periodSeconds: 10
+                  failureThreshold: 30
             resources:
               requests:
                 cpu: 50m

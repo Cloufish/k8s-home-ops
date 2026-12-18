@@ -42,7 +42,7 @@ spec:
           app:
             image:
               repository: yidadaa/chatgpt-next-web
-              tag: v2.16.1
+              tag: v2.16.1@sha256:eaaa469ddeeb5fa58fb35f8767e9e096a2f1c8468c54b6703323624bf3071c5a
             env:
               TZ: Europe/Warsaw
               UID: 1000
@@ -53,6 +53,18 @@ spec:
             ports:
               - name: http
                 containerPort: &httpPort 3000
+            probes:
+              liveness: &probe
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /
+                    port: *httpPort
+                  periodSeconds: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 3
+              readiness: *probe
             resources:
               requests:
                 cpu: 10m
