@@ -56,9 +56,9 @@ spec:
     resources:
       requests:
         cpu: 10m
-        memory: 64Mi
+        memory: 128Mi
       limits:
-        memory: 256Mi
+        memory: 512Mi
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup
