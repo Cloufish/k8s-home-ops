@@ -1,2 +1,6 @@
 # False positive: the name of the Longhorn S3 credentials Secret, not a key (commit that moved the file to LF)
 9777e72e5b046526ad19f7fc316fb38838bce2e2:infrastructure/controllers/longhorn.yaml:generic-api-key:56
+# False positives: Secret names and a Helm checksum annotation, not credentials
+4075e7f3eedb8eacf993b44d79b68cf22e3f2e5d:apps/base/netbox/release.yaml:generic-api-key:48
+802ebd0347b727671372dbc9cc255e917b24957b:infrastructure/controllers/longhorn.yaml:generic-api-key:51
+2a09c1c4d3c2430e85b89443fc113307050b350f:kube-prometheus-template-values.yaml:generic-api-key:1804

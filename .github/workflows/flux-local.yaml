@@ -1,0 +1,72 @@
+---
+# Renders the production cluster exactly as Flux would (Kustomizations,
+# postBuild substitutions and every HelmRelease's chart + values) and fails if
+# anything does not build. On pull requests it also posts a diff of what the
+# change would deploy, compared with main.
+name: flux-local
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['apps/**', 'clusters/**', 'infrastructure/**', '.github/workflows/flux-local.yaml']
+  push:
+    branches: [main]
+    paths: ['apps/**', 'clusters/**', 'infrastructure/**', '.github/workflows/flux-local.yaml']
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    name: flux-local test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Flux CLI
+        uses: fluxcd/flux2/action@v2.10.2
+      - name: Render cluster and HelmReleases
+        uses: allenporter/flux-local/action/test@8.4.0
+        with:
+          path: clusters/production
+          enable-helm: true
+          sources: flux-system
+          api-versions: batch/v1/CronJob,monitoring.coreos.com/v1/ServiceMonitor,monitoring.coreos.com/v1/PrometheusRule
+  diff:
+    name: flux-local diff (${{ matrix.resource }})
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    strategy:
+      fail-fast: false
+      matrix:
+        resource: [helmrelease, kustomization]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Flux CLI
+        uses: fluxcd/flux2/action@v2.10.2
+      - name: Diff against main
+        id: diff
+        uses: allenporter/flux-local/action/diff@8.4.0
+        with:
+          path: clusters/production
+          resource: ${{ matrix.resource }}
+          live-branch: main
+          sources: flux-system
+          api-versions: batch/v1/CronJob,monitoring.coreos.com/v1/ServiceMonitor,monitoring.coreos.com/v1/PrometheusRule
+      - name: Comment the diff on the PR
+        if: steps.diff.outputs.diff != '' && github.event.pull_request.head.repo.full_name == github.repository
+        uses: mshick/add-pr-comment@v3.12.0
+        with:
+          message-id: flux-local-${{ matrix.resource }}
+          message-failure: Unable to post the ${{ matrix.resource }} diff
+          message: |
+            <details><summary><b>flux-local ${{ matrix.resource }} diff</b> (what this PR changes in the cluster)</summary>
+
+            `````diff
+            ${{ steps.diff.outputs.diff }}
+            `````
+            </details>
