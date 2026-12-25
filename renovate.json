@@ -18,18 +18,8 @@
   },
   "packageRules": [
     {
-      "description": "Automerge patch and digest updates once every check is green and the release is 3 days old",
-      "matchUpdateTypes": ["patch", "digest", "pin", "pinDigest"],
-      "minimumReleaseAge": "3 days",
-      "automerge": true,
-      "automergeType": "pr",
-      "platformAutomerge": false
-    },
-    {
-      "description": "Automerge minor updates of stable (>=1.0) app images and charts, but never of cluster infrastructure",
-      "matchUpdateTypes": ["minor"],
-      "matchCurrentVersion": "!/^v?0\\./",
-      "matchFileNames": ["apps/**"],
+      "description": "Automerge minor, patch and digest updates once every check is green and the release is 3 days old",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
       "minimumReleaseAge": "3 days",
       "automerge": true,
       "automergeType": "pr",
@@ -45,7 +35,7 @@
       "platformAutomerge": false
     },
     {
-      "description": "Major updates and cluster infrastructure always wait for a human",
+      "description": "Major updates always wait for a human",
       "matchUpdateTypes": ["major"],
       "automerge": false,
       "labels": ["major-update"]
