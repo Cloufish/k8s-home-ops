@@ -8,5 +8,8 @@
   },
   "helm-values": {
     "managerFilePatterns": ["/\\.yaml$/"]
+  },
+  "flux": {
+    "managerFilePatterns": ["/\\.ya?ml$/"]
   }
 }
