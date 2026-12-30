@@ -42,7 +42,7 @@ spec:
           app:
             image:
               repository: ghcr.io/lissy93/dashy
-              tag: 4.10.12@sha256:0e1a0139590044f5d359f1d7e32c151914d9acb2b1edddaf5eb7d65aa9a58c88
+              tag: 4.10.17@sha256:1f8a4883304ff5e7d4337c05ed4832b6efc472c296c155cd4cc02cc2096812d9
             env:
               TZ: Europe/Warsaw
               UID: 1000
