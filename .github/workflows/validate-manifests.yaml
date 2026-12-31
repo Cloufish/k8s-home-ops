@@ -4,8 +4,12 @@ on:
   workflow_dispatch:
   pull_request:
   push:
-    branches: ['*']
-    tags-ignore: ['*']
+    branches: [main]
+
+# A newer commit makes the running validation outdated
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -17,7 +21,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
-          fetch-depth: 0  # So that it performs deep clone and can tell which files have changed
           persist-credentials: false
       - name: Setup yq
         uses: fluxcd/pkg/actions/yq@2af20814330b840a1d5381f7d4ebd5bd1a4f1d0e  # main

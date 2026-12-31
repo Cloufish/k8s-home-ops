@@ -2,8 +2,14 @@
 name: Perform basic linting
 on:
   push:
-    branches: ['*']
+    branches: [main]
   pull_request:
+  workflow_dispatch:
+
+# A newer commit makes the running lint outdated
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 # The linters only read the checkout
 permissions:

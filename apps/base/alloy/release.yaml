@@ -154,11 +154,11 @@ spec:
               // Netgate 2100: pppoe0 is the WAN (PPPoE over mvneta0, which only sees the modem), mvneta1 is LAN (VLAN 1)
               stage.template {
                 source   = "vlan"
-                template = `{{ $i := printf "%v" .iface }}{{ if eq $i "pppoe0" }}WAN{{ else if eq $i "mvneta0" }}WAN_MODEM{{ else if eq $i "mvneta1" }}LAN{{ else if eq $i "mvneta1.10" }}MANAGEMENT{{ else if eq $i "mvneta1.20" }}TRUSTED{{ else if eq $i "mvneta1.30" }}IOT{{ else if eq $i "mvneta1.40" }}GUEST{{ else if eq $i "mvneta1.50" }}LAB{{ else }}{{ $i }}{{ end }}`
+                template = `{{ "{{" }} $i := printf "%v" .iface {{ "}}" }}{{ "{{" }} if eq $i "pppoe0" {{ "}}" }}WAN{{ "{{" }} else if eq $i "mvneta0" {{ "}}" }}WAN_MODEM{{ "{{" }} else if eq $i "mvneta1" {{ "}}" }}LAN{{ "{{" }} else if eq $i "mvneta1.10" {{ "}}" }}MANAGEMENT{{ "{{" }} else if eq $i "mvneta1.20" {{ "}}" }}TRUSTED{{ "{{" }} else if eq $i "mvneta1.30" {{ "}}" }}IOT{{ "{{" }} else if eq $i "mvneta1.40" {{ "}}" }}GUEST{{ "{{" }} else if eq $i "mvneta1.50" {{ "}}" }}LAB{{ "{{" }} else {{ "}}" }}{{ "{{" }} $i {{ "}}" }}{{ "{{" }} end {{ "}}" }}`
               }
               stage.template {
                 source   = "proto"
-                template = `{{ ToLower (printf "%v" .proto) }}`
+                template = `{{ "{{" }} ToLower (printf "%v" .proto) {{ "}}" }}`
               }
               stage.labels {
                 values = { vlan = "", action = "" }

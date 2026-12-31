@@ -3,19 +3,45 @@
   "extends": [
     "config:recommended",
     "helpers:pinGitHubActionDigests",
-    ":enablePreCommit"
+    ":enablePreCommit",
+    ":semanticCommitsDisabled"
   ],
+  "timezone": "Europe/Warsaw",
+  "prConcurrentLimit": 10,
   "kubernetes": {
     "managerFilePatterns": ["/\\.yaml$/"]
   },
   "helm-values": {
     "managerFilePatterns": ["/\\.yaml$/"]
   },
+  "flux": {
+    "managerFilePatterns": ["/\\.yaml$/"]
+  },
   "packageRules": [
+    {
+      "description": "Automerge minor, patch and digest updates once every check is green and the release is 3 days old",
+      "matchUpdateTypes": ["minor", "patch", "digest", "pin", "pinDigest"],
+      "minimumReleaseAge": "3 days",
+      "automerge": true,
+      "automergeType": "pr",
+      "platformAutomerge": false
+    },
+    {
+      "description": "GitHub Actions: one grouped PR for non-major bumps",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "digest", "pinDigest"],
+      "groupName": "GitHub Actions"
+    },
     {
       "description": "Hijacked action releases are usually found within days, so wait a week before proposing one",
       "matchManagers": ["github-actions"],
       "minimumReleaseAge": "7 days"
+    },
+    {
+      "description": "Major updates always wait for a human",
+      "matchUpdateTypes": ["major"],
+      "automerge": false,
+      "labels": ["major-update"]
     }
   ],
   "customManagers": [
