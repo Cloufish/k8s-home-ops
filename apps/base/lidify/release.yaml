@@ -24,6 +24,10 @@ spec:
   install:
     remediation:
       retries: 3
+  upgrade:
+    timeout: 10m  # the new pod can take longer than the default 5m to become ready
+    strategy:
+      name: RetryOnFailure
   values:
     controllers:
       ${lidify_app_name}:
