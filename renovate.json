@@ -1,12 +1,31 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "config:recommended"
-  ], 
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    ":enablePreCommit"
+  ],
   "kubernetes": {
     "managerFilePatterns": ["/\\.yaml$/"]
   },
   "helm-values": {
     "managerFilePatterns": ["/\\.yaml$/"]
-  }
+  },
+  "packageRules": [
+    {
+      "description": "Hijacked action releases are usually found within days, so wait a week before proposing one",
+      "matchManagers": ["github-actions"],
+      "minimumReleaseAge": "7 days"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "gitleaks version installed by the leaked-secrets workflow",
+      "managerFilePatterns": ["/^\\.github/workflows/leaked-secrets\\.yaml$/"],
+      "matchStrings": ["GITLEAKS_VERSION:\\s*(?<currentValue>v[\\d.]+)"],
+      "depNameTemplate": "gitleaks/gitleaks",
+      "datasourceTemplate": "github-releases"
+    }
+  ]
 }
