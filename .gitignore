@@ -3,3 +3,13 @@ bin/
 *.decrypted~*
 **/*.tmp.yaml
 **/*.tmp.yml
+
+# Keys and decrypted files: see .github/scripts/check-secrets.py
+*.agekey
+keys.txt
+*.pem
+*.key
+kubeconfig
+.env
+*.decrypted.*
+__pycache__/
