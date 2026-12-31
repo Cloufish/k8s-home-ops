@@ -25,7 +25,6 @@ spec:
       pgadmin_app_name: pgadmin
       prometheus_operator_app_name: prometheus-operator
       prometheus_blackbox_exporter_app_name: prometheus-blackbox-exporter
-      dashy_app_name: dashy
       chatgpt_next_app_name: chatgpt-next
       dsomm_app_name: dsomm
       composerize_app_name: composerize
