@@ -2,8 +2,9 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    ":semanticCommitsDisabled",
-    "helpers:pinGitHubActionDigestsToSemver"
+    "helpers:pinGitHubActionDigests",
+    ":enablePreCommit",
+    ":semanticCommitsDisabled"
   ],
   "timezone": "Europe/Warsaw",
   "prConcurrentLimit": 10,
@@ -26,19 +27,31 @@
       "platformAutomerge": false
     },
     {
-      "description": "GitHub Actions: group and automerge non-major bumps",
+      "description": "GitHub Actions: one grouped PR for non-major bumps",
       "matchManagers": ["github-actions"],
       "matchUpdateTypes": ["minor", "patch", "digest", "pinDigest"],
-      "groupName": "GitHub Actions",
-      "automerge": true,
-      "automergeType": "pr",
-      "platformAutomerge": false
+      "groupName": "GitHub Actions"
+    },
+    {
+      "description": "Hijacked action releases are usually found within days, so wait a week before proposing one",
+      "matchManagers": ["github-actions"],
+      "minimumReleaseAge": "7 days"
     },
     {
       "description": "Major updates always wait for a human",
       "matchUpdateTypes": ["major"],
       "automerge": false,
       "labels": ["major-update"]
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "gitleaks version installed by the leaked-secrets workflow",
+      "managerFilePatterns": ["/^\\.github/workflows/leaked-secrets\\.yaml$/"],
+      "matchStrings": ["GITLEAKS_VERSION:\\s*(?<currentValue>v[\\d.]+)"],
+      "depNameTemplate": "gitleaks/gitleaks",
+      "datasourceTemplate": "github-releases"
     }
   ]
 }

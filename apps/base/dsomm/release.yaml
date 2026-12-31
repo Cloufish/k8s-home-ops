@@ -34,7 +34,7 @@ spec:
           app:
             image:
               repository: wurstbrot/dsomm
-              tag: 5.0.0@sha256:6b1042fd2a9ca6173f6ec1089509d7a6c1987ed6da41e9f0eae317ec927bb15b
+              tag: 5.0.0@sha256:6ca0bb7d5ebd4da7c3cdde73b54c76cb54dea5493c55dd98df5c017fedffc516
             ports:
               - name: http
                 containerPort: &httpPort 8080

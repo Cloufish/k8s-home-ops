@@ -5,22 +5,28 @@ on:
   pull_request:
   push:
     branches: [main]
+
+# A newer commit makes the running validation outdated
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+
 jobs:
   manifests:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
       - name: Setup yq
-        uses: fluxcd/pkg/actions/yq@main
+        uses: fluxcd/pkg/actions/yq@2af20814330b840a1d5381f7d4ebd5bd1a4f1d0e  # main
       - name: Setup kubeconform
-        uses: fluxcd/pkg/actions/kubeconform@main
+        uses: fluxcd/pkg/actions/kubeconform@2af20814330b840a1d5381f7d4ebd5bd1a4f1d0e  # main
       - name: Setup kustomize
-        uses: fluxcd/pkg/actions/kustomize@main
+        uses: fluxcd/pkg/actions/kustomize@2af20814330b840a1d5381f7d4ebd5bd1a4f1d0e  # main
       - name: Validate manifests
         run: ./scripts/validate.sh

@@ -1,0 +1,4 @@
+# Python tools the CI jobs install. Pinned so a new release can't break CI
+# overnight; Renovate proposes updates (pip_requirements manager).
+pyyaml==6.0.5
+zizmor==1.34.0

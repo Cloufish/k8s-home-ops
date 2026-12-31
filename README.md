@@ -156,6 +156,17 @@ I'll try to create my own [Helm Charts](https://github.com/Cloufish/helm-charts)
 5. Use `sops decrypt secrets.yaml --output=secrets.yaml` or `sops encrypt secrets.yaml --output=secrets.yaml`
 6. However, **even better option** is to use a VSCode Extension to do this automatically (This is tricky in a Windows environment)
 
+### BEFORE YOUR FIRST COMMIT
+
+Commits are checked for secrets before they leave the PC. Set it up once in each clone, also in WSL:
+
+```shell
+pipx install pre-commit
+pre-commit install
+```
+
+CI repeats the check on every push, but this repository is public: a secret that reaches GitHub is leaked, even if the commit is removed later. Change the secret itself.
+
 ### TODO
 
 - [ ] NetBox

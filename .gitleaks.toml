@@ -1,0 +1,29 @@
+# Used by the gitleaks workflow and the pre-commit hook
+title = "k8s-home-ops"
+
+[extend]
+useDefault = true
+
+# Credentials used here that the default rules have no rule for
+[[rules]]
+id = "cloudflared-tunnel-token"
+description = "Cloudflare Tunnel token: lets anyone run a connector for the tunnel"
+regex = '''\b(eyJhIjoi[A-Za-z0-9+/_-]{100,}={0,2})'''
+keywords = ["eyJhIjoi"]
+
+[[rules]]
+id = "wireguard-key"
+description = "WireGuard private or preshared key"
+regex = '''(?i)(?:private|preshared)_?key["']?\s*[:=]\s*["']?([A-Za-z0-9+/]{42}[AEIMQUYcgkosw048]=)'''
+keywords = ["privatekey", "private_key", "presharedkey", "preshared_key"]
+
+# Reviewed findings in old commits. Listed by commit, so the same text in a new commit is still reported.
+[[allowlists]]
+description = "Rendered kube-prometheus-stack chart with its public default password, never deployed from here"
+condition = "AND"
+commits = ["2a09c1c4d3c2430e85b89443fc113307050b350f"]
+paths = ['''^kube-prometheus-template-values\.yaml$''']
+
+[[allowlists]]
+description = "Names of Secrets, not keys"
+regexes = ['''^aws-s3-secret-(netbox|longhorn)$''']

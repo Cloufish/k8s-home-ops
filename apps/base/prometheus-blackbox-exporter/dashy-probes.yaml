@@ -1,6 +1,6 @@
 ---
-# Blackbox probes for the applications listed in Dashy.
-# Keep in sync with apps/base/dashy/resources/config.yaml:
+# Blackbox probes for the applications listed in Dashy, which runs on the Docker Swarm.
+# Keep in sync with its config:
 #   - items with `statusCheck: false` are not probed
 #   - `statusCheckUrl` is probed instead of `url`
 #   - only self-signed endpoints (Proxmox, TrueNAS) use the insecure module, everything else must present a valid certificate
