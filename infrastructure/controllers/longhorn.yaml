@@ -29,7 +29,7 @@ spec:
   chart:
     spec:
       chart: longhorn
-      version: 1.11.3  # Longhorn refuses to skip minor versions
+      version: 1.13.1  # Longhorn refuses to skip minor versions
       sourceRef:
         kind: HelmRepository
         name: longhorn
